@@ -172,7 +172,7 @@ const Footer = () => {
             })}
           </div>
 
-          <div className="text-center">Made with ❤️ LearnSphere © 2026 LearnSphere</div>
+          <div className="text-center">Made with ❤️ SkillCrafters © 2026 SkillCrafters</div>
         </div>
       </div>
     </div>

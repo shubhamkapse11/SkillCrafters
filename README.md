@@ -1,6 +1,6 @@
-# LearnSphere
+# SkillCrafters
 
-LearnSphere is an ed-tech platform built with React, Tailwind CSS, Express, and MongoDB.
+SkillCrafters is an ed-tech platform built with React, Tailwind CSS, Express, and MongoDB.
 
 ## Usage
 

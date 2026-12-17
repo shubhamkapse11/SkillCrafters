@@ -135,8 +135,8 @@ exports.verifySignature = async (req, res) => {
                 //mail send krdo confirmation wala 
                 const emailResponse = await mailSender(
                                         enrolledStudent.email,
-                                        "Congratulations from LearnSphere",
-                                        "Congratulations, you are onboarded into new LearnSphere Course",
+                                        "Congratulations from SkillCrafters",
+                                        "Congratulations, you are onboarded into new SkillCrafters Course",
                 );
 
                 console.log(emailResponse);
