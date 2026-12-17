@@ -59,7 +59,7 @@ const Navbar = () => {
       <div className='flex w-11/12 max-w-maxContent items-center justify-between'>
         {/* Image */}
       <Link to="/">
-        <img src={logo} width={160} height={42} loading='lazy'/>
+        <img src={logo} alt="SkillCrafters" width={160} height={42} loading='lazy'/>
       </Link>
 
       {/* Nav Links */}
