@@ -11,6 +11,7 @@ import OpenRoute from "./components/core/Auth/OpenRoute"
 import PrivateRoute from "./components/core/Auth/PrivateRoute"
 import AddCourse from "./components/core/Dashboard/AddCourse"
 import Cart from "./components/core/Dashboard/Cart"
+import CreateCategory from "./components/core/Dashboard/CreateCategory"
 import EditCourse from "./components/core/Dashboard/EditCourse"
 import EnrolledCourses from "./components/core/Dashboard/EnrolledCourses"
 import Instructor from "./components/core/Dashboard/Instructor"
@@ -130,6 +131,13 @@ function App() {
               />
               <Route path="/dashboard/cart" element={<Cart />} />
             </>
+          )}
+          {/* Route only for Admin */}
+          {user?.accountType === ACCOUNT_TYPE.ADMIN && (
+            <Route
+              path="dashboard/create-category"
+              element={<CreateCategory />}
+            />
           )}
           <Route path="dashboard/settings" element={<Settings />} />
         </Route>

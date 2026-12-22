@@ -12,12 +12,13 @@ const cors = require("cors");
 const { cloudinaryConnect } = require("./config/cloudinary");
 const fileUpload = require("express-fileupload");
 const dotenv = require("dotenv");
-
-// Setting up port number
-const PORT = process.env.PORT || 4000;
+const os = require("os");
 
 // Loading environment variables from .env file
 dotenv.config();
+
+// Setting up port number
+const PORT = process.env.PORT || 4000;
 
 // Connecting to database
 database.connect();
@@ -27,14 +28,14 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(
 	cors({
-		origin: "*",
+		origin: true,
 		credentials: true,
 	})
 );
 app.use(
 	fileUpload({
 		useTempFiles: true,
-		tempFileDir: "/tmp/",
+		tempFileDir: os.tmpdir(),
 	})
 );
 

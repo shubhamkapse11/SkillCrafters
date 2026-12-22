@@ -30,7 +30,8 @@ function CourseDetails() {
 
   // Declear a state to save the course details
   const [response, setResponse] = useState(null)
-  const [confirmationModal, setConfirmationModal] = useState(null)
+  const [confirmationModal, setConfirmationModal] = useState(null);
+  
   useEffect(() => {
     // Calling fetchCourseDetails fucntion to fetch the details
     ;(async () => {
@@ -62,7 +63,7 @@ function CourseDetails() {
     setIsActive(
       !isActive.includes(id)
         ? isActive.concat([id])
-        : isActive.filter((e) => e != id)
+        : isActive.filter((e) => e !== id)
     )
   }
 
@@ -88,7 +89,6 @@ function CourseDetails() {
   }
 
   const {
-    _id: course_id,
     courseName,
     courseDescription,
     thumbnail,

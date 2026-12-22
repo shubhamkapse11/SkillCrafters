@@ -1,0 +1,164 @@
+================================================================================
+                        SKILLCRAFTERS - PROJECT DOCUMENTATION
+                   Account Types, Permissions & UI Navigation Guide
+================================================================================
+
+This document explains what each account type can do in SkillCrafters and how
+to perform each action in the UI (with full navigation paths).
+
+--------------------------------------------------------------------------------
+1. ADMIN
+--------------------------------------------------------------------------------
+
+Who is an Admin?
+- An account with accountType = "Admin" in MongoDB.
+- Note: The Sign Up UI only offers Student and Instructor tabs. To create an
+  Admin, sign up normally and update that user's `accountType` field to "Admin"
+  in MongoDB (then log out and log back in).
+
+What an Admin can do:
+- View and edit their own profile and account settings.
+- Create new course Categories (Admin-only permission).
+- View all existing Categories and how many courses are in each.
+- Browse public pages (Home, About, Contact, Catalog, Course Details).
+
+What an Admin cannot do:
+- Cannot create/edit courses (Instructor only).
+- Cannot enroll in courses, rate courses, or track lecture progress (Student only).
+
+UI Navigation & Step-by-Step Guide:
+1. Log in as Admin:
+   Navbar -> "Log in" (/login) -> Enter email & password -> Submit.
+
+2. View Profile:
+   Top-right Profile Dropdown -> "Dashboard" -> Sidebar -> "My Profile"
+   (/dashboard/my-profile)
+
+3. Create a Category:
+   Sidebar -> "Create Category" (/dashboard/create-category)
+   - Enter "Category Name" (required)
+   - Enter "Description" (optional)
+   - Click "Create Category"
+   - The new category appears below in "Existing Categories".
+
+4. Account Settings (profile photo, personal details, password, delete account):
+   Sidebar -> "Settings" (/dashboard/settings)
+
+--------------------------------------------------------------------------------
+2. INSTRUCTOR
+--------------------------------------------------------------------------------
+
+Who is an Instructor?
+- An account with accountType = "Instructor".
+- Can be created directly from the Sign Up page.
+
+What an Instructor can do:
+- View and edit their own profile and account settings.
+- View the Instructor Dashboard (statistics/charts for courses and students).
+- Create new Courses under existing Categories.
+- Upload course thumbnails and lecture videos (via Cloudinary).
+- Add, edit, and delete Sections and SubSections (lectures).
+- Edit or delete their own Courses.
+- Publish Courses (only "Published" courses appear in the public Catalog).
+- Browse public pages (Home, About, Contact, Catalog, Course Details).
+
+What an Instructor cannot do:
+- Cannot create Categories (Admin only).
+- Cannot enroll/purchase courses, rate courses, or track lecture progress
+  (Student only).
+
+UI Navigation & Step-by-Step Guide:
+1. Sign up as Instructor:
+   Navbar -> "Sign up" (/signup) -> Select "Instructor" tab -> Fill details ->
+   Verify email OTP (/verify-email).
+
+2. Log in:
+   Navbar -> "Log in" (/login) -> Enter email & password -> Submit.
+
+3. Instructor Dashboard:
+   Sidebar -> "Dashboard" (/dashboard/instructor)
+   - View course stats, total students, and income overview.
+
+4. Create & Publish a Course:
+   Sidebar -> "Add Course" (/dashboard/add-course)
+   - Step 1 (Course Information): Enter title, description, price, tags,
+     what you will learn, instructions, select an existing Category, and upload
+     a thumbnail image.
+   - Step 2 (Course Builder): Add Sections and SubSections (lecture titles,
+     descriptions, and video uploads).
+   - Step 3 (Publish): Choose "Published" (or "Draft" to hide from Catalog)
+     and save.
+
+5. Manage / Edit Existing Courses:
+   Sidebar -> "My Courses" (/dashboard/my-courses)
+   - Click Edit on any course (/dashboard/edit-course/:courseId) to update
+     details, sections, lectures, or publish status.
+   - Delete courses if needed.
+
+6. View Profile & Settings:
+   Sidebar -> "My Profile" (/dashboard/my-profile)
+   Sidebar -> "Settings" (/dashboard/settings)
+
+--------------------------------------------------------------------------------
+3. STUDENT
+--------------------------------------------------------------------------------
+
+Who is a Student?
+- An account with accountType = "Student".
+- Default account type on the Sign Up page.
+
+What a Student can do:
+- Browse all public pages, Categories, and Published Courses.
+- Add courses to Cart and purchase/enroll in courses (via Razorpay checkout).
+- View Enrolled Courses in their dashboard.
+- Watch course lecture videos and mark lectures as completed.
+- Track course completion progress.
+- Submit Ratings and Reviews for courses they are enrolled in.
+- View and edit their own profile and account settings.
+
+What a Student cannot do:
+- Cannot create Categories (Admin only).
+- Cannot create, edit, or delete Courses, Sections, or SubSections
+  (Instructor only).
+
+UI Navigation & Step-by-Step Guide:
+1. Sign up as Student:
+   Navbar -> "Sign up" (/signup) -> Keep "Student" tab selected -> Fill details
+   -> Verify email OTP (/verify-email).
+
+2. Log in:
+   Navbar -> "Log in" (/login) -> Enter email & password -> Submit.
+
+3. Browse Courses:
+   Navbar -> "Catalog" -> Hover/click a Category (/catalog/:catalogName)
+   -> Click a Course card (/courses/:courseId) to view details.
+
+4. Add to Cart & Enroll:
+   Course Details page -> "Add to Cart" (or "Buy Now")
+   Navbar -> Cart icon (/dashboard/cart) -> Checkout via Razorpay.
+
+5. Watch Lectures & Track Progress:
+   Sidebar -> "Enrolled Courses" (/dashboard/enrolled-courses)
+   -> Click a course (/view-course/:courseId/section/:sectionId/sub-section/:subSectionId)
+   -> Play lecture videos and mark lectures as completed.
+
+6. Rate & Review a Course:
+   Inside the View Course player -> Click "Add Review" -> Select stars & write
+   review -> Submit.
+
+7. View Profile & Settings:
+   Sidebar -> "My Profile" (/dashboard/my-profile)
+   Sidebar -> "Settings" (/dashboard/settings)
+
+--------------------------------------------------------------------------------
+QUICK SUMMARY OF PUBLIC NAVIGATION (No Login Required)
+--------------------------------------------------------------------------------
+- Home:           Navbar -> "Home" (/)
+- Catalog:        Navbar -> "Catalog" -> Select Category (/catalog/:catalogName)
+- Course Details: Click any course (/courses/:courseId)
+- About Us:       Navbar -> "About Us" (/about)
+- Contact Us:     Navbar -> "Contact Us" (/contact)
+- Sign Up:        Navbar -> "Sign up" (/signup)
+- Log In:         Navbar -> "Log in" (/login)
+- Forgot Password: Login page -> "Forgot Password" (/forgot-password)
+================================================================================
