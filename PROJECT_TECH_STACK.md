@@ -47,36 +47,40 @@ The frontend is built using React 18 with functional components and Hooks. React
 - Rendering dynamic course, user, and dashboard data
 - Conditional rendering
 
-The frontend entry point is `src/index.js`.
+The frontend entry point is `src/index.jsx`.
 
 ### ReactDOM
 
-ReactDOM is used to mount the React application inside the root element in `public/index.html`.
+ReactDOM is used to mount the React application inside the root element in the root `index.html`.
 
 ```jsx
 ReactDOM.createRoot(document.getElementById("root"))
 ```
 
-### Create React App
+### Vite
 
-The project uses `react-scripts` from Create React App for:
+The project uses Vite and `@vitejs/plugin-react` for:
 
 - Development server
 - Production builds
 - JavaScript compilation
 - JSX support
-- ESLint integration
-- Testing support
+- Fast development updates
+- Vitest for frontend tests
 
+Node.js 20.17 or newer is required. The development server runs on port 3000.
 The available scripts are:
 
 ```bash
 npm start
 npm run build
 npm test
+npm run preview
 npm run dev
 npm run server
 ```
+
+Frontend environment variables use Vite's `VITE_` prefix.
 
 ---
 
@@ -85,7 +89,7 @@ npm run server
 ```text
 src/
 ├── App.jsx
-├── index.js
+├── index.jsx
 ├── assets/
 ├── components/
 ├── data/
@@ -261,7 +265,7 @@ It supports:
 The frontend API base URL is:
 
 ```env
-REACT_APP_BASE_URL
+VITE_BASE_URL
 ```
 
 API operations are organized inside `src/services/operations/` for:
@@ -519,7 +523,7 @@ The frontend payment flow is:
 Required frontend variable:
 
 ```env
-REACT_APP_RAZORPAY_KEY
+VITE_RAZORPAY_KEY
 ```
 
 ---
@@ -790,7 +794,7 @@ Required variables:
 ```env
 RAZORPAY_KEY
 RAZORPAY_SECRET
-REACT_APP_RAZORPAY_KEY
+VITE_RAZORPAY_KEY
 ```
 
 ---

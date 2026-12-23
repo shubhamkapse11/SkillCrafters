@@ -1,7 +1,7 @@
 import { toast } from "react-hot-toast"
 
 // import { setLoading } from "../../slices/profileSlice";
-import { apiConnector } from "../apiConnector"
+import { apiConnector } from "../apiconnector"
 import { courseEndpoints } from "../apis"
 
 const {

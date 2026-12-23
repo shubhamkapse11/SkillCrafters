@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { toast } from "react-hot-toast"
 import { useSelector } from "react-redux"
 
-import { apiConnector } from "../../../services/apiConnector"
+import { apiConnector } from "../../../services/apiconnector"
 import { categories } from "../../../services/apis"
 
 export default function CreateCategory() {
