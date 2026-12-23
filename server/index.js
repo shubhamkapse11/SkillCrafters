@@ -13,6 +13,7 @@ const { cloudinaryConnect } = require("./config/cloudinary");
 const fileUpload = require("express-fileupload");
 const dotenv = require("dotenv");
 const os = require("os");
+const { UPLOADS_ROOT } = require("./utils/localImageStorage");
 
 // Loading environment variables from .env file
 dotenv.config();
@@ -41,6 +42,9 @@ app.use(
 
 // Connecting to cloudinary
 cloudinaryConnect();
+
+// Serve locally stored uploads (e.g. profile pictures)
+app.use("/uploads", express.static(UPLOADS_ROOT));
 
 // Setting up routes
 app.use("/api/v1/auth", userRoutes);

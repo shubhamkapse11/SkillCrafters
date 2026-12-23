@@ -3,7 +3,10 @@ const CourseProgress = require("../models/CourseProgress")
 
 const Course = require("../models/Course")
 const User = require("../models/User")
-const { uploadImageToCloudinary } = require("../utils/imageUploader")
+const {
+  saveProfileImage,
+  deleteLocalProfileImage,
+} = require("../utils/localImageStorage")
 const mongoose = require("mongoose")
 const { convertSecondsToDuration } = require("../utils/secToDuration")
 // Method for updating a profile
@@ -116,27 +119,27 @@ exports.getAllUserDetails = async (req, res) => {
 
 exports.updateDisplayPicture = async (req, res) => {
   try {
-    const displayPicture = req.files.displayPicture
+    const displayPicture = req.files && req.files.displayPicture
     const userId = req.user.id
-    const image = await uploadImageToCloudinary(
-      displayPicture,
-      process.env.FOLDER_NAME,
-      1000,
-      1000
-    )
-    console.log(image)
+    const imageUrl = await saveProfileImage(displayPicture, userId, req)
+
+    const previous = await User.findById(userId).select("image")
     const updatedProfile = await User.findByIdAndUpdate(
       { _id: userId },
-      { image: image.secure_url },
+      { image: imageUrl },
       { new: true }
     )
+    // Remove the old locally stored picture so uploads don't pile up.
+    if (previous && previous.image !== imageUrl) {
+      deleteLocalProfileImage(previous.image)
+    }
     res.send({
       success: true,
       message: `Image Updated successfully`,
       data: updatedProfile,
     })
   } catch (error) {
-    return res.status(500).json({
+    return res.status(error.status || 500).json({
       success: false,
       message: error.message,
     })

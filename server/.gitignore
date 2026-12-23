@@ -12,3 +12,6 @@ pnpm-debug.log*
 
 package-lock.json
 tmp/
+
+# Locally stored user uploads
+uploads/
